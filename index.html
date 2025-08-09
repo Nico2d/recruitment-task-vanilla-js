@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vanilla JS Projekt</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/pdfjs-dist/build/pdf.mjs" type="module"></script>
+</head>
+
+<body>
+    <section class="container">
+        <h1 class="heading">Hello Edytor PDF!</h1>
+        <p class="description">This is a recruitment task website by Nico Wätzig.</p>
+
+        <div class="pdf-editor">
+            <div class="pdf-editor__input-container">
+                <div class="pdf-editor__drop-zone" id="drop-zone">
+                    <p>Load your PDF</p>
+                    <span>Click or just Drag & Drop PDF here</span>
+                </div>
+                <input type="file" id="file-input" accept="application/pdf" style="display:none" />
+            </div>
+
+            <div class="pdf-editor__thumbnail-container"></div>
+            <button class="button button--save hidden">Save and download</Button>
+        </div>
+
+        <div id="loader" style="display:none">
+            <div class="spinner"></div>
+        </div>
+    </section>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib/dist/pdf-lib.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <script type="module" src="./script.js"></script>
+</body>
+
+</html>

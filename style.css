@@ -1,0 +1,232 @@
+body {
+    font-family: "Lexend", sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #0c0c0d;
+    color: white;
+}
+
+.container {
+    max-width: 1024px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    margin-bottom: 100px;
+}
+
+.heading {
+    font-size: 38px;
+    margin-bottom: 5px;
+}
+
+.description {
+    opacity: 0.7;
+}
+
+.pdf-editor {
+    width: 100%;
+    display: flex;
+    flex-flow: column;
+}
+
+.pdf-editor__drop-zone {
+    width: 100%;
+    max-width: 500px;
+    height: 300px;
+    border: 2px dashed #888;
+    border-radius: 10px;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    margin: 55px auto 15px auto;
+    cursor: pointer;
+    display: flex;
+    flex-flow: column;
+    transition: height 0.5s ease-in-out;
+}
+
+.pdf-editor__drop-zone P {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+.pdf-editor__drop-zone--min {
+    height: 50px;
+}
+
+.pdf-editor__drop-zone:hover,
+.pdf-editor__drop-zone.dragover {
+    border-color: #ccc;
+    color: #ccc;
+    background: #222;
+}
+
+.button {
+    cursor: pointer;
+    padding: 8px 16px;
+    font-size: 1rem;
+    border-radius: 6px;
+}
+
+.pdf-editor__thumbnail-container {
+    margin: 100px auto 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 20px 20px;
+    width: 100%;
+}
+
+.pdf-editor__thumbnail canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.pdf-editor__add-page-btn {
+    width: 40px;
+    height: 160px;
+    border: 2px dashed #888;
+    border-radius: 4px;
+    font-size: 30px;
+    color: #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.pdf-editor__file-input {
+    margin-bottom: 10px;
+}
+.pdf-editor__save-btn {
+    margin-top: 20px;
+    font-size: 16px;
+    padding: 8px 20px;
+    cursor: pointer;
+}
+
+/* THUMBNAIL */
+.thumbnail {
+    position: relative;
+    width: 178px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: white;
+    cursor: grab;
+    margin: auto;
+    margin-right: 20px;
+}
+
+.thumbnail canvas {
+    width: 178px;
+    height: 252px;
+    overflow: hidden;
+}
+
+.thumbnail:hover .thumbnail__remove,
+.thumbnail:hover::after,
+.thumbnail:hover .thumbnail__add {
+    display: block;
+    /* visibility: visible; */
+}
+
+.thumbnail__remove {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background: rgba(255, 0, 0, 0.8);
+    color: white;
+    width: 24px;
+    height: 24px;
+    text-align: center;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1em;
+    display: none;
+}
+
+.thumbnail__index {
+    color: black;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 3px;
+    margin-bottom: 3px;
+}
+
+.thumbnail__add {
+    position: absolute;
+    right: -27px;
+    top: 50%;
+    height: 100%;
+    width: 24px;
+    height: 54px;
+    text-align: center;
+    font-size: 18px;
+    line-height: 54px;
+    z-index: 99;
+    cursor: pointer;
+    background: #0c0c0d;
+    transform: translateY(-50%);
+    opacity: 0;
+}
+
+.thumbnail:hover .thumbnail__add,
+.thumbnail:hover .thumbnail::after,
+.thumbnail__add:hover {
+    opacity: 1;
+}
+
+.thumbnail::after {
+    position: absolute;
+    right: -15px;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    content: "";
+    text-align: center;
+    font-size: 18px;
+    line-height: 1em;
+    content: "";
+    background: white;
+    display: none;
+}
+
+.button--save {
+    margin: auto;
+    margin-top: 32px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* loader */
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #ccc;
+    border-top: 5px solid #000;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
