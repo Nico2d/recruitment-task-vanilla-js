@@ -32,5 +32,3 @@ A simple in-browser PDF editor that allows you to:
 -   [pdf-lib](https://pdf-lib.js.org/) – PDF creation and modification
 -   [Sortable.js](https://sortablejs.github.io/Sortable/) – Drag & drop sorting
 -   HTML5, CSS3, Vanilla JavaScript
-
-## Project Structure
